@@ -1,0 +1,9 @@
+node_modules/
+package-lock.json
+*.log
+.env
+.env.local
+dist/bundle.js
+dist/bundle.js.map
+dist/binaries/linux-unpacked
+dist/binaries/linux-arm64-unpacked

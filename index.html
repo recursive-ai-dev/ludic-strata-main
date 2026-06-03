@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+<meta name="description" content="Ludic Strata Engine v2: A synthetic pressure system where content is thermodynamic exhaust. Explore generative text through deterministic seed-based interactions.">
+<title>Ludic Strata Engine — v2</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="grain"></div>
+<div id="pressure-field"></div>
+<div id="tension-indicator"></div>
+
+<div id="init-overlay">
+  <h1>Ludic Strata Engine</h1>
+  <p>A synthetic pressure system where content is thermodynamic exhaust · v2</p>
+  <button id="begin-btn" aria-label="Begin the experience">Enter the Void</button>
+  <div id="init-seed-preview" aria-live="polite"></div>
+</div>
+
+<div id="world" class="hidden">
+  <div id="emission-stream" role="log" aria-live="polite" aria-label="Emission stream"></div>
+  <div id="input-zone">
+    <div id="input-container">
+      <input type="text" id="player-input" placeholder="speak into the pressure field..." autocomplete="off" spellcheck="false" aria-label="Input to pressure field" />
+    </div>
+  </div>
+</div>
+
+<div id="pressure-hud" aria-hidden="true"></div>
+<div class="strata-label" id="strata-label" aria-hidden="true"></div>
+
+<div id="control-cluster" aria-label="Controls">
+  <button class="ctrl-btn" id="btn-trace" aria-pressed="false" title="Toggle trace panel (T)">Trace</button>
+  <button class="ctrl-btn" id="btn-session" aria-pressed="false" title="Session / seed / export (S)">Session</button>
+  <button class="ctrl-btn" id="btn-refiner" aria-pressed="false" title="UI Code Refiner">Refiner</button>
+  <button class="ctrl-btn" id="btn-skip" title="Skip streaming (Space)">Skip</button>
+</div>
+
+<aside id="trace-panel" aria-label="Explainability trace" aria-hidden="true">
+  <h2>Decision Trace</h2>
+  <div id="trace-content">
+    <p class="session-note">No emissions yet. The trace will populate as the engine speaks.</p>
+  </div>
+</aside>
+
+<aside id="session-panel" aria-label="Session state and seed control" aria-hidden="true">
+  <h2>Session / Seed</h2>
+
+  <h3>Current Seed</h3>
+  <div class="seed-display" id="seed-display">—</div>
+  <p class="session-note">
+    The PRNG seed controls every deterministic choice the engine makes. Two sessions with the
+    same seed and identical input sequence produce identical output — bit for bit.
+  </p>
+  <div class="session-actions">
+    <button class="ctrl-btn" id="btn-copy-seed">Copy Seed</button>
+    <button class="ctrl-btn" id="btn-share-url">Copy Share URL</button>
+  </div>
+
+  <h3>Export / Import Session</h3>
+  <p class="session-note">
+    Export captures the full engine state (seed, pressures, motif lattice, history). Importing
+    restores an identical session. Append <code>#seed=NUMBER</code> to the URL to boot with a
+    specific seed.
+  </p>
+  <textarea id="state-textarea" spellcheck="false" aria-label="Session state JSON"></textarea>
+  <div class="session-actions">
+    <button class="ctrl-btn" id="btn-export">Export</button>
+    <button class="ctrl-btn" id="btn-import">Import</button>
+    <button class="ctrl-btn" id="btn-copy-state">Copy</button>
+    <button class="ctrl-btn" id="btn-reset">Reset</button>
+  </div>
+  <div id="state-status" aria-live="polite"></div>
+</aside>
+
+<script type="module" defer src="dist/bundle.js"></script>
+
+</body>
+</html>

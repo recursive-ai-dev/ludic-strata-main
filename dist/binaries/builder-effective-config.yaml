@@ -1,0 +1,54 @@
+directories:
+  output: dist/binaries
+  buildResources: build
+appId: com.ludicstrata.engine
+productName: Ludic Strata Engine
+files:
+  - filter:
+      - index.html
+      - styles.css
+      - dist/bundle.js
+      - electron-main.js
+linux:
+  target:
+    - target: deb
+      arch:
+        - x64
+        - arm64
+    - target: rpm
+      arch:
+        - x64
+        - arm64
+    - target: AppImage
+      arch:
+        - x64
+        - arm64
+    - target: tar.gz
+      arch:
+        - x64
+        - arm64
+  category: Game
+  description: A synthetic pressure system where content is thermodynamic exhaust
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: zip
+      arch:
+        - x64
+mac:
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+    - target: zip
+      arch:
+        - x64
+        - arm64
+  category: public.app-category.games
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+electronVersion: 28.3.3
